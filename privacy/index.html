@@ -41,7 +41,7 @@
   <ul>
     <li>FlatOut uses an <strong>account</strong> (email + password) so your settings, favorites, and ratings follow you across devices.</li>
     <li>Your account data is stored on our backend provider, <strong>Supabase</strong>. We don&rsquo;t sell it or share it with advertisers.</li>
-    <li>We run <strong>no third-party analytics</strong>. The free version shows <strong>non-personalized ads</strong> (remove them with Pro or a one-time purchase); we do no cross-app ad tracking.</li>
+    <li>We run <strong>no third-party analytics</strong>. We keep our own basic usage stats (which screens and features get used) to improve the app, and you can switch them off in Settings. The free version shows <strong>non-personalized ads</strong> (remove them with Pro or a one-time purchase); we do no cross-app ad tracking.</li>
     <li>You can <strong>delete your account and all its data</strong> at any time, right inside the app.</li>
   </ul>
 
@@ -59,6 +59,12 @@
     <li><strong>Upgrade-screen activity:</strong> when you open the FlatOut Pro screen, where you opened it from, which plan you
       tap, and whether a purchase or restore went through (never your payment details). It&rsquo;s stored in our own database,
       linked to your account, used only to understand and improve those screens, never shared, and deleted with your account.</li>
+    <li><strong>App usage:</strong> which screens you open and which features you use (for example starting a ride-along or saving
+      a rating), how long you use the app, and &mdash; for new users &mdash; which sign-in and setup steps were reached. It never includes
+      anything you type. Once you&rsquo;re signed in it&rsquo;s linked to your account; before that, only to a random number for that one
+      app session (no device identifier is stored). It&rsquo;s stored in our own database, used only to understand and improve FlatOut,
+      never shared or sold, kept for at most 13 months, and deleted with your account. You can turn it off at any time in
+      Settings &rarr; Privacy &rarr; Share usage stats.</li>
     <li><strong>On your device:</strong> some of the above preferences are also cached locally so the app works quickly and offline.</li>
   </ul>
 
@@ -97,7 +103,8 @@
 
   <h2>Analytics &amp; advertising</h2>
   <p>
-    FlatOut uses no third-party analytics SDKs. The <strong>free version</strong> shows banner ads served by
+    FlatOut uses no third-party analytics SDKs. Our own usage stats (see &ldquo;App usage&rdquo; above) stay in our own database,
+    and you can turn them off in Settings &rarr; Privacy. The <strong>free version</strong> shows banner ads served by
     <strong>Google AdMob</strong>; FlatOut Pro subscribers and anyone who buys the one-time <strong>Remove Ads</strong> option
     see none. These ads are <strong>non-personalized</strong> &mdash; AdMob may use a device advertising identifier to serve and
     frequency-cap ads and to prevent fraud, but we do not build a profile of you, and ads are not targeted using your behavior or
@@ -110,7 +117,7 @@
   <h2>Keeping your data &amp; deleting it</h2>
   <p>
     You can <strong>delete your account at any time</strong> in the app (Profile &rarr; Delete account). This permanently removes your
-    account, profile, favorites, ratings, and upgrade-screen activity from our backend. We keep your data only while your account exists (subscription records
+    account, profile, favorites, ratings, upgrade-screen activity, and app usage from our backend. We keep your data only while your account exists (subscription records
     required for Apple, Google or tax purposes may persist as required by law). Deleting the app removes locally cached preferences, and you can
     manage or cancel a subscription anytime in your Apple ID / App Store settings on iPhone, or in Google Play &rarr; Payments &amp; subscriptions on Android.
   </p>
