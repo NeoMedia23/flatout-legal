@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>FlatOut · Email settings</title>
+<link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
+<style>
+  :root{--red:#e8002d;--bg:#05060a;--text:#eef0f5;--dim:#9aa1b0;--dim-2:#6e7484;--glass:rgba(255,255,255,.06);--brd:rgba(255,255,255,.14);
+    --sans:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100svh;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+    display:flex;align-items:center;justify-content:center;text-align:center;padding:36px 22px}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;
+    background:radial-gradient(120% 90% at 8% 0%,rgba(232,0,45,.22),transparent 55%),linear-gradient(150deg,#14050b 0%,#08060c 45%,#070a16 100%)}
+  .card{width:min(420px,100%);display:flex;flex-direction:column;align-items:center;gap:16px}
+  .icon{width:72px;height:72px;border-radius:17px;border:1px solid var(--brd)}
+  h1{font-weight:800;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+  p{color:var(--dim);font-size:16px;max-width:34ch}
+  button{margin-top:6px;font:700 16px/1 var(--sans);color:#fff;background:var(--red);border:0;border-radius:12px;padding:15px 26px;cursor:pointer;min-width:200px}
+  button:disabled{opacity:.55;cursor:default}
+  .small{color:var(--dim-2);font-size:13px}
+  a{color:var(--dim)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="icon" src="../assets/get-icon.png" alt="FlatOut app icon" width="72" height="72">
+  <h1 id="title"></h1>
+  <p id="body"></p>
+  <button id="go" type="button"></button>
+  <p id="small" class="small"></p>
+</main>
+<script>
+(function(){
+  var FN = 'https://jddhzimesonjzfjwxxly.supabase.co/functions/v1/email-unsub';
+  var T = {
+    en:{title:'Unsubscribe from FlatOut emails?',body:"You'll stop getting news emails from FlatOut. Sign-in and password emails still come through, and your account stays as it is.",go:'Unsubscribe',busy:'One moment…',doneT:"You're unsubscribed",doneB:"You won't get FlatOut emails anymore. Your account and the app work exactly as before.",errT:"That didn't work",errB:'Email support@flatoutapp.app and we\'ll take you off the list.',bad:'This link is incomplete. Email support@flatoutapp.app and we\'ll take you off the list.'},
+    es:{title:'¿Darte de baja de los correos de FlatOut?',body:'Dejarás de recibir correos con novedades de FlatOut. Los correos de inicio de sesión y contraseña seguirán llegando, y tu cuenta queda igual.',go:'Darme de baja',busy:'Un momento…',doneT:'Listo, te diste de baja',doneB:'Ya no recibirás correos de FlatOut. Tu cuenta y la app siguen igual que antes.',errT:'No funcionó',errB:'Escribe a support@flatoutapp.app y te quitamos de la lista.',bad:'Este enlace está incompleto. Escribe a support@flatoutapp.app y te quitamos de la lista.'},
+    pt:{title:'Cancelar os e-mails do FlatOut?',body:'Você vai parar de receber e-mails de novidades do FlatOut. E-mails de login e senha continuam chegando, e sua conta fica como está.',go:'Cancelar e-mails',busy:'Um momento…',doneT:'Pronto, e-mails cancelados',doneB:'Você não vai mais receber e-mails do FlatOut. Sua conta e o app continuam como antes.',errT:'Não funcionou',errB:'Escreva para support@flatoutapp.app e tiramos você da lista.',bad:'Este link está incompleto. Escreva para support@flatoutapp.app e tiramos você da lista.'},
+    de:{title:'FlatOut-E-Mails abbestellen?',body:'Du bekommst dann keine Neuigkeiten-E-Mails mehr von FlatOut. Anmelde- und Passwort-E-Mails kommen weiterhin, und dein Konto bleibt, wie es ist.',go:'Abbestellen',busy:'Einen Moment…',doneT:'Abbestellt',doneB:'Du bekommst keine FlatOut-E-Mails mehr. Dein Konto und die App funktionieren wie bisher.',errT:'Das hat nicht geklappt',errB:'Schreib an support@flatoutapp.app, dann nehmen wir dich von der Liste.',bad:'Dieser Link ist unvollständig. Schreib an support@flatoutapp.app, dann nehmen wir dich von der Liste.'},
+    it:{title:'Annullare le email di FlatOut?',body:"Non riceverai più email con le novità di FlatOut. Le email di accesso e password continueranno ad arrivare, e il tuo account resta com'è.",go:'Annulla iscrizione',busy:'Un momento…',doneT:'Iscrizione annullata',doneB:"Non riceverai più email da FlatOut. Il tuo account e l'app funzionano come prima.",errT:'Non ha funzionato',errB:'Scrivi a support@flatoutapp.app e ti togliamo dalla lista.',bad:'Questo link è incompleto. Scrivi a support@flatoutapp.app e ti togliamo dalla lista.'},
+    fr:{title:'Se désabonner des e-mails FlatOut ?',body:"Vous ne recevrez plus les e-mails d'actualité de FlatOut. Les e-mails de connexion et de mot de passe continueront d'arriver, et votre compte reste tel quel.",go:'Se désabonner',busy:'Un instant…',doneT:'Vous êtes désabonné',doneB:"Vous ne recevrez plus d'e-mails de FlatOut. Votre compte et l'app fonctionnent comme avant.",errT:'Ça n\'a pas marché',errB:'Écrivez à support@flatoutapp.app et nous vous retirerons de la liste.',bad:'Ce lien est incomplet. Écrivez à support@flatoutapp.app et nous vous retirerons de la liste.'}
+  };
+  var q = new URLSearchParams(location.search);
+  var lang = (q.get('l') || navigator.language || 'en').slice(0,2).toLowerCase();
+  var t = T[lang] || T.en;
+  document.documentElement.lang = T[lang] ? lang : 'en';
+  var $ = function(id){ return document.getElementById(id); };
+  var u = q.get('u') || '', tok = q.get('t') || '';
+  $('title').textContent = t.title; $('body').textContent = t.body; $('go').textContent = t.go;
+  var ok = /^[0-9a-f-]{36}$/i.test(u) && /^[0-9a-f]{32}$/.test(tok);
+  if (!ok) { $('go').hidden = true; $('small').textContent = t.bad; return; }
+  $('go').addEventListener('click', function(){
+    var b = $('go'); b.disabled = true; b.textContent = t.busy;
+    fetch(FN, {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({u:u, t:tok})})
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function(){ $('title').textContent = t.doneT; $('body').textContent = t.doneB; b.hidden = true; })
+      .catch(function(){ $('title').textContent = t.errT; $('body').textContent = t.errB; b.hidden = true; });
+  });
+})();
+</script>
+</body>
+</html>

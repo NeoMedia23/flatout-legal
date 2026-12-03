@@ -56,6 +56,11 @@
   .stores a:hover,.stores a:focus-visible{transform:translateY(-2px);opacity:.9;outline:none}
   .stores img{display:block;height:46px;width:auto}
   .note{color:var(--dim-2);font-size:13px;letter-spacing:.02em}
+  .open{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:15px 28px;border-radius:14px;
+    background:var(--red);color:#fff;font-family:var(--disp);font-weight:700;font-size:16px;text-decoration:none;
+    box-shadow:0 12px 32px rgba(232,0,45,.35);transition:transform .16s,opacity .16s}
+  .open:hover,.open:focus-visible{transform:translateY(-2px);opacity:.92;outline:none}
+  .open[hidden]{display:none}
   .feats{display:flex;flex-direction:column;gap:9px;margin-top:8px;color:var(--dim);font-size:14.5px}
   .feats span{display:inline-flex;align-items:center;gap:9px;justify-content:center}
   .feats svg{width:16px;height:16px;stroke:var(--red-hi);fill:none;stroke-width:2.6;flex:none}
@@ -66,15 +71,17 @@
 <main class="card">
   <img class="icon" src="../assets/get-icon.png" alt="FlatOut app icon" width="100" height="100">
   <span class="pill"><span class="dot"></span>FlatOut Fan Awards · 2026</span>
-  <h1>Vote for the <span class="g">best of 2026</span>.</h1>
-  <p class="sub">Fans pick the driver, team and race of the year, and the weekend the stewards got wrong. Voting is open in the FlatOut app until December 14. Winners on December 15.</p>
+  <h1 id="h1">Vote for the <span class="g">best of 2026</span>.</h1>
+  <p class="sub" id="sub">Fans pick the driver, team and race of the year, and the weekend the stewards got wrong. Voting is open in the FlatOut app until December 14. Winners on December 15.</p>
 
   <div class="feats">
-    <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Driver of the year</span>
-    <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Team of the year</span>
-    <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Race of the year</span>
-    <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Worst stewarding weekend</span>
+    <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b id="f0" style="font-weight:inherit">Driver of the year</b></span>
+    <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b id="f1" style="font-weight:inherit">Team of the year</b></span>
+    <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b id="f2" style="font-weight:inherit">Race of the year</b></span>
+    <span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><b id="f3" style="font-weight:inherit">Worst stewarding weekend</b></span>
   </div>
+
+  <a id="open-cta" class="open" href="flatout:///fan-awards" hidden>Open the vote in FlatOut</a>
 
   <div class="stores">
     <a id="ios-cta" href="https://apps.apple.com/app/apple-store/id6802510938?pt=129323005&amp;ct=fan_awards&amp;mt=8" rel="noopener" aria-label="Download on the App Store">
@@ -84,11 +91,40 @@
       <img src="../assets/googleplay-badge.png" alt="Get it on Google Play" height="50">
     </a>
   </div>
-  <div class="note">Free to vote · Open the app, then the Fan Awards card on Standings</div>
+  <div class="note" id="note">Free to vote · Open the app, then the Fan Awards card on Standings</div>
 
   <p class="disc">FlatOut is an independent, unofficial app and is not affiliated with, endorsed by, or associated with Formula 1, the FIA, Formula One Management, or any team or driver. Fan Awards are a vote among FlatOut users, not an official award. © 2026 NEO Media Productions Inc.</p>
 </main>
 
+<script>
+(function(){
+  // Language (from ?lang= in the email link, else the browser) + the "Open the vote" button on phones.
+  var L = {
+    es:{h1:'Vota por <span class="g">lo mejor de 2026</span>.',sub:'Los fans eligen el piloto, equipo y carrera del año, y el fin de semana en que los comisarios se equivocaron. La votación está abierta en la app FlatOut hasta el 14 de diciembre. Ganadores el 15 de diciembre.',f:['Piloto del año','Equipo del año','Carrera del año','Peor fin de semana de los comisarios'],open:'Abrir la votación en FlatOut',note:'Votar es gratis · Abre la app y toca la tarjeta de los Fan Awards en Clasificación'},
+    pt:{h1:'Vote no <span class="g">melhor de 2026</span>.',sub:'Os fãs escolhem o piloto, a equipe e a corrida do ano, e o fim de semana em que os comissários erraram. A votação está aberta no app FlatOut até 14 de dezembro. Vencedores em 15 de dezembro.',f:['Piloto do ano','Equipe do ano','Corrida do ano','Pior fim de semana dos comissários'],open:'Abrir a votação no FlatOut',note:'Votar é grátis · Abra o app e toque no card do Fan Awards em Classificação'},
+    de:{h1:'Stimm für das <span class="g">Beste aus 2026</span>.',sub:'Die Fans wählen Fahrer, Team und Rennen des Jahres – und das Wochenende, an dem die Stewards danebenlagen. Abstimmen kannst du in der FlatOut-App bis zum 14. Dezember. Die Gewinner gibt es am 15. Dezember.',f:['Fahrer des Jahres','Team des Jahres','Rennen des Jahres','Schlechtestes Stewards-Wochenende'],open:'Abstimmung in FlatOut öffnen',note:'Abstimmen ist kostenlos · Öffne die App und tippe auf die Fan-Awards-Karte unter Wertung'},
+    it:{h1:'Vota il <span class="g">meglio del 2026</span>.',sub:"I fan scelgono pilota, team e gara dell'anno, e il weekend in cui i commissari hanno sbagliato. Si vota nell'app FlatOut fino al 14 dicembre. Vincitori il 15 dicembre.",f:["Pilota dell'anno","Team dell'anno","Gara dell'anno",'Peggior weekend dei commissari'],open:'Apri il voto in FlatOut',note:"Votare è gratis · Apri l'app e tocca la scheda Fan Awards in Classifica"},
+    fr:{h1:'Votez pour <span class="g">le meilleur de 2026</span>.',sub:"Les fans choisissent le pilote, l'écurie et la course de l'année, et le week-end où les commissaires se sont trompés. Les votes sont ouverts dans l'app FlatOut jusqu'au 14 décembre. Résultats le 15 décembre.",f:["Pilote de l'année","Écurie de l'année","Course de l'année",'Pire week-end des commissaires'],open:'Ouvrir le vote dans FlatOut',note:"Le vote est gratuit · Ouvrez l'app puis la carte Fan Awards dans Classement"}
+  };
+  try{
+    var q = new URLSearchParams(location.search);
+    var lang = (q.get('lang') || navigator.language || 'en').slice(0,2).toLowerCase();
+    var t = L[lang];
+    if(t){
+      document.documentElement.lang = lang;
+      document.getElementById('h1').innerHTML = t.h1;
+      document.getElementById('sub').textContent = t.sub;
+      for(var i=0;i<4;i++) document.getElementById('f'+i).textContent = t.f[i];
+      document.getElementById('open-cta').textContent = t.open;
+      document.getElementById('note').textContent = t.note;
+    }
+    // Phones only: the button opens the vote screen in the app (does nothing useful on a computer).
+    if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)){
+      document.getElementById('open-cta').hidden = false;
+    }
+  }catch(e){}
+})();
+</script>
 <script>
 (function(){
   // Carry any UTM tags into each store's native attribution so installs show up
